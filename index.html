@@ -5,65 +5,272 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 Scout – Broken Link Checker</title>
 <meta name="description" content="404 Scout is a dead link checker for pages, whole websites, Google Docs and Sheets, Excel, Word, PDF and other files. Find broken and redirecting links before your visitors do.">
+<link rel="icon" href="images/icon.png">
 <style>
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#17211c;background:#f7faf8;line-height:1.55}
-header{background:#fff;border-bottom:1px solid #dfe8e2}
-nav{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-nav .brand{font-weight:700;color:#14684c;font-size:18px;margin-right:auto;text-decoration:none}
-nav a{color:#3d4a43;text-decoration:none}nav a:hover{color:#14684c;text-decoration:underline}
-main{max-width:860px;margin:0 auto;padding:44px 20px 64px}
-.badge{display:inline-block;background:#14684c;color:#fff;border-radius:999px;padding:4px 12px;font-size:14px}
-h1{font-size:40px;line-height:1.12;margin:18px 0 10px}
-.lead{font-size:20px;color:#3d4a43}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:28px 0}
-.card{background:#fff;border:1px solid #dfe8e2;border-radius:14px;padding:18px}
-.card h2{font-size:18px;margin:0 0 6px;color:#14684c}
-.card p{margin:0}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
-.price{background:#fff;border:2px solid #14684c;border-radius:14px;padding:18px;text-align:center}
-.price .amount{font-size:30px;font-weight:700;color:#14684c}
-.note{background:#fff8e6;border:1px solid #f0dfae;border-radius:14px;padding:18px;margin:24px 0}
-footer{color:#68766e;font-size:14px;margin-top:36px;border-top:1px solid #dfe8e2;padding-top:16px}
-footer a{color:#14684c}
+:root{
+  --navy:#071633; --navy2:#0a2150; --blue:#1e6bff; --blue2:#2f8bff; --cyan:#00c2ff;
+  --ink:#0a1a33; --muted:#4a5a75; --bg:#f4f8ff; --line:#d6e4f7; --white:#fff;
+  --green:#15a862; --red:#e4356a; --amber:#d9780a; --extblue:#2563eb; --grey:#7c8aa0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter var",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(7,22,51,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav{display:flex;align-items:center;gap:28px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px;margin-right:auto;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px}
+nav a.nl{color:#c9dbff;font-size:15px;font-weight:600}
+nav a.nl:hover{color:#fff;text-decoration:none}
+.btn{display:inline-block;border-radius:999px;padding:12px 26px;font-weight:700;font-size:16px;border:2px solid transparent;cursor:pointer;transition:.15s}
+.btn-primary{background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 20px rgba(30,107,255,.35)}
+.btn-primary:hover{filter:brightness(1.08);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn-ghost:hover{border-color:#fff;text-decoration:none}
+.btn-nav{padding:9px 20px;font-size:15px}
+.lang-select{background:rgba(255,255,255,.06);color:#c9dbff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;max-width:170px}
+.lang-select:hover{color:#fff;border-color:#fff}
+.lang-select option{color:#0a1a33;background:#fff}
+[dir="rtl"] .brand{margin-right:0;margin-left:auto}
+[dir="rtl"] ul.ticks li{padding:7px 32px 7px 0}
+[dir="rtl"] ul.ticks li::before{left:auto;right:0}
+[dir="rtl"] .foot .copy{margin-left:0;margin-right:auto}
+@media(max-width:640px){.lang-select{max-width:118px;padding:7px 10px;font-size:14px}nav{gap:14px}}
+
+/* Hero */
+.hero{background:linear-gradient(165deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:80px 0 0;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:auto -25% -55% 40%;height:560px;background:radial-gradient(closest-side,rgba(0,194,255,.35),rgba(30,107,255,.3) 55%,transparent 75%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:-20% 55% auto -15%;height:460px;background:radial-gradient(closest-side,rgba(47,139,255,.35),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-block;color:#fff;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;background:linear-gradient(120deg,var(--blue),var(--cyan));border-radius:999px;padding:6px 16px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.08;margin:24px 0 16px;font-weight:800;letter-spacing:-.03em;max-width:15em}
+h1 .hl{background:linear-gradient(120deg,var(--cyan),#9be7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.2vw,21px);color:#c9dbff;max-width:42em;margin:0 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-note{color:#8fb3e8;font-size:14px;margin-top:14px}
+.hero-shot{margin:52px auto 0;max-width:980px;position:relative;z-index:1}
+.hero-shot img{width:100%;display:block;border-radius:20px 20px 0 0;box-shadow:0 -12px 70px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.18);border-bottom:none}
+
+/* Stats */
+.stats{background:var(--navy2);color:#fff;padding:56px 0}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat .num{font-size:clamp(34px,5vw,52px);font-weight:800;background:linear-gradient(120deg,var(--blue2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stat .lbl{color:#c9dbff;margin-top:8px;font-size:15px}
+
+/* Sections */
+section.block{padding:88px 0}
+section.alt{background:var(--bg)}
+section.dark{background:var(--navy2);color:#fff}
+section.dark .kicker{color:var(--cyan)}
+section.dark h2{color:#fff}
+section.dark h2 .hl{background:linear-gradient(120deg,var(--cyan),#9be7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+section.dark .sub{color:#c9dbff}
+section.dark ul.ticks li{color:#c9dbff}
+section.dark ul.ticks b{color:#fff}
+section.dark .shot img{border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.kicker{color:var(--blue);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+h2 .hl{color:var(--blue)}
+.sub{color:var(--muted);font-size:18px;max-width:44em;margin:0 0 36px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split.rev>.txt{order:2}
+.shot img{width:100%;display:block;border-radius:20px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(7,33,80,.12)}
+ul.ticks{list-style:none;padding:0;margin:20px 0 0}
+ul.ticks li{padding:7px 0 7px 32px;position:relative;color:var(--muted)}
+ul.ticks li::before{content:"✓";position:absolute;left:0;top:7px;width:21px;height:21px;border-radius:50%;background:linear-gradient(120deg,var(--blue),var(--blue2));color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+ul.ticks b{color:var(--ink)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 10px 28px rgba(7,33,80,.07)}
+.card .ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(140deg,var(--blue),var(--cyan));color:#fff;font-size:23px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--muted)}
+
+/* Colours */
+.colours{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.col{border-radius:20px;padding:22px 18px;color:#fff;min-height:150px}
+.col h3{margin:0 0 6px;font-size:18px}
+.col p{margin:0;font-size:14px;opacity:.94}
+.col.green{background:var(--green)} .col.blue{background:var(--extblue)}
+.col.amber{background:var(--amber)} .col.red{background:var(--red)} .col.grey{background:var(--grey)}
+
+/* Pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 28px;text-align:center;box-shadow:0 10px 28px rgba(7,33,80,.07)}
+.price.featured{border:2px solid var(--blue);position:relative;box-shadow:0 22px 48px rgba(30,107,255,.22)}
+.price .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--blue),var(--cyan));color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.price .amount{font-size:46px;font-weight:800;color:var(--navy2);line-height:1}
+.price .per{color:var(--muted);margin:6px 0 16px}
+.price p{color:var(--muted);margin:0}
+
+/* CTA + footer */
+.cta{background:linear-gradient(150deg,var(--navy2),var(--blue) 70%,var(--cyan) 140%);color:#fff;text-align:center;padding:84px 0}
+.cta h2{color:#fff}
+.cta p{color:#dbeafe;font-size:18px;max-width:38em;margin:0 auto 30px}
+.cta .btn-primary{background:#fff;color:var(--navy2);box-shadow:none}
+.cta .btn-primary:hover{background:#eaf3ff;filter:none}
+footer{background:var(--navy);color:#8fb3e8;padding:46px 0;font-size:15px}
+.foot{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.foot .brand{font-size:17px}
+.foot a{color:#c9dbff}
+.foot .copy{margin-left:auto}
+
+@media(max-width:900px){
+  .split{grid-template-columns:1fr;gap:32px}
+  .split.rev>.txt{order:0}
+  .cards{grid-template-columns:1fr 1fr}
+  .colours{grid-template-columns:1fr 1fr}
+  .prices{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  .stats .grid{grid-template-columns:1fr 1fr;gap:34px 16px}
+  nav a.nl{display:none}
+  section.block{padding:60px 0}
+  .hero{padding-top:52px}
+}
+@media(max-width:540px){
+  .cards,.colours{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header><nav>
-<a class="brand" href="index.html">404 Scout</a>
-<a href="index.html">Home</a>
-<a href="support.html">Support</a>
-<a href="manage.html">Manage PRO</a>
-<a href="privacy.html">Privacy</a>
-</nav></header>
-<main>
-<span class="badge">Chrome extension</span>
-<h1>404 Scout – Broken Link Checker</h1>
-<p class="lead">A dead link checker that finds broken, redirecting and changed links before your visitors do — on a page, across a whole website, and inside your documents and files.</p>
-<p>Most tools check one page and stop. 404 Scout works as a 404 checker for everything you publish: it shows which links are broken, which ones redirect to a new address (with the full redirect chain, for example 302&nbsp;→&nbsp;200), which ones lead to another site, and which ones could not be checked — each in its own colour, with the page or file where the link was found.</p>
 
-<div class="grid">
-<section class="card"><h2>Current page — free forever</h2><p>Checking the page you are on is free, unlimited, with no account. Broken links are highlighted right on the page.</p></section>
-<section class="card"><h2>Whole website</h2><p>Crawl your whole site and get every broken link in one report, with the source page for each one. Respects robots.txt, can be paused and resumed.</p></section>
-<section class="card"><h2>Google Docs &amp; Sheets</h2><p>Check links inside your documents and spreadsheets, with the sheet and cell shown for every result.</p></section>
-<section class="card"><h2>Files</h2><p>Drop in Excel, Word, PDF, PowerPoint, OpenDocument, CSV, TXT and HTML files and check every link inside them — locally, without uploading.</p></section>
-<section class="card"><h2>Bookmarks &amp; pasted list</h2><p>Check your Chrome bookmarks or paste a list of links from an email, a spreadsheet or an SEO report.</p></section>
-<section class="card"><h2>Reports</h2><p>Copy the broken links, or export a full report as CSV, HTML or JSON for yourself, a client or a programmer.</p></section>
-</div>
+<header><div class="wrap"><nav>
+  <a class="brand" href="index.html"><img src="images/icon.png" alt="">404 Scout</a>
+  <a class="nl" href="#features" data-i18n="navFeatures">Features</a>
+  <a class="nl" href="#colours" data-i18n="navResults">Results</a>
+  <a class="nl" href="#pricing" data-i18n="navPricing">Pricing</a>
+  <a class="nl" href="support.html" data-i18n="navSupport">Support</a>
+  <select class="lang-select" id="langSelect" aria-label="Language"></select>
+  <a class="btn btn-primary btn-nav" href="#pricing" data-i18n="comingSoon">Coming soon</a>
+</nav></div></header>
 
-<h2>Simple pricing</h2>
-<p>Page checking is free forever. Every PRO feature — whole website, Google Docs and Sheets, files, bookmarks and pasted list — can be tried once for free. After that, PRO unlocks everything without limits:</p>
-<div class="prices">
-<div class="price"><div class="amount">$2.90</div>per month</div>
-<div class="price"><div class="amount">$19</div>per year</div>
-<div class="price"><div class="amount">$29</div>one time, lifetime</div>
-</div>
+<div class="hero"><div class="wrap">
+  <span class="eyebrow" data-i18n="eyebrow">Broken Link Checker</span>
+  <h1><span data-i18n="heroTitle1">Find every broken link </span><span class="hl" data-i18n="heroTitleHl">before your visitors do</span></h1>
+  <p class="lead" data-i18n="lead">404 Scout checks links where they really live — on the page you are reading, across your whole website, and inside Google Docs, Sheets, Excel, Word and PDF files. Broken, redirecting, external and unchecked links, each in its own colour.</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#pricing" data-i18n="heroCta">Coming soon to the Chrome Web Store</a>
+    <a class="btn btn-ghost" href="#features" data-i18n="heroCta2">See how it works</a>
+  </div>
+  <p class="hero-note" data-i18n="heroNote">Checking the current page is free forever. No account, no tracking.</p>
+  <div class="hero-shot"><img src="images/1-puslapio-patikra.png" data-i18n-alt="heroAlt" alt="404 Scout checking the links on a page, with colour filters for broken, redirecting, external and working links"></div>
+</div></div>
 
-<h2>Private by design</h2>
-<p>All checks run in your browser. Your files, documents and link lists are never uploaded to a server, and there is no tracking and no advertising. See the <a href="privacy.html">privacy policy</a> for details.</p>
+<div class="stats"><div class="wrap"><div class="grid">
+  <div class="stat"><div class="num">55</div><div class="lbl" data-i18n="stat1">interface languages</div></div>
+  <div class="stat"><div class="num">1,000</div><div class="lbl" data-i18n="stat2">pages per website check</div></div>
+  <div class="stat"><div class="num">2,000</div><div class="lbl" data-i18n="stat3">unique links per page check</div></div>
+  <div class="stat"><div class="num">0</div><div class="lbl" data-i18n="stat4">data collected about you</div></div>
+</div></div></div>
 
-<div class="note"><strong>Coming soon.</strong> 404 Scout is being prepared for the Chrome Web Store. Questions in the meantime? Write to <a href="mailto:scout404.lt@gmail.com">scout404.lt@gmail.com</a>.</div>
+<section class="block dark" id="features"><div class="wrap">
+  <p class="kicker" data-i18n="kickerPage">Current page</p>
+  <div class="split">
+    <div class="txt">
+      <h2><span data-i18n="pageH2a">One click on any page. </span><span class="hl" data-i18n="pageH2hl">Free, forever.</span></h2>
+      <p class="sub" data-i18n="pageSub">Open 404 Scout on the page you are reading and every link is tested in seconds. Results are sorted into clear colour groups, so you see at once what needs fixing — and broken links can be highlighted right on the page.</p>
+      <ul class="ticks">
+        <li data-i18n-html="pageTick1"><b>Free without limits</b> — check the current page as often as you like</li>
+        <li data-i18n-html="pageTick2"><b>Unique links and total occurrences</b> counted separately, so menus and footers do not inflate the numbers</li>
+        <li data-i18n-html="pageTick3"><b>Filter, search, sort and copy</b> — jump straight to the first broken link</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="images/1-puslapio-patikra.png" data-i18n-alt="pageAlt" alt="Page check results with colour filters"></div>
+  </div>
+</div></section>
 
-<footer>404 Scout · <a href="support.html">Support</a> · <a href="manage.html">Manage PRO</a> · <a href="privacy.html">Privacy</a> · Contact: <a href="mailto:scout404.lt@gmail.com">scout404.lt@gmail.com</a></footer>
-</main>
+<section class="block dark"><div class="wrap">
+  <p class="kicker" data-i18n="kickerSite">Whole website</p>
+  <div class="split rev">
+    <div class="txt">
+      <h2><span data-i18n="siteH2a">Your whole site, </span><span class="hl" data-i18n="siteH2hl">one clear report</span></h2>
+      <p class="sub" data-i18n="siteSub">Crawl internal links and the sitemap, respect robots.txt, and get every broken or redirecting link with the page it was found on and its link text.</p>
+      <ul class="ticks">
+        <li data-i18n-html="siteTick1"><b>Up to 1,000 pages</b> per check, with live progress</li>
+        <li data-i18n-html="siteTick2"><b>Pause and resume</b> long checks whenever you need</li>
+        <li data-i18n-html="siteTick3"><b>Redirect chains shown in full</b> — for example 302 → 200, with the final address</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="images/2-visos-svetaines-patikra.png" data-i18n-alt="siteAlt" alt="Whole website check with source page for every link"></div>
+  </div>
+</div></section>
+
+<section class="block dark"><div class="wrap">
+  <p class="kicker" data-i18n="kickerDocs">Documents &amp; files</p>
+  <div class="split">
+    <div class="txt">
+      <h2><span data-i18n="docsH2a">Links hide in documents too. </span><span class="hl" data-i18n="docsH2hl">Check them there.</span></h2>
+      <p class="sub" data-i18n="docsSub">Google Docs and Sheets, plus the files on your computer — every result shows exactly where the link sits: file, sheet and cell, or page and line.</p>
+      <ul class="ticks">
+        <li data-i18n-html="docsTick1"><b>Google Docs & Sheets</b> — including links hidden under cell text</li>
+        <li data-i18n-html="docsTick2"><b>Excel, Word, PowerPoint, OpenDocument, CSV, TXT, Markdown, HTML</b></li>
+        <li data-i18n-html="docsTick3"><b>PDF</b> — clickable links, with the page number</li>
+        <li data-i18n-html="docsTick4"><b>Bookmarks and pasted lists</b> — from an email, a spreadsheet or an SEO report</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="images/3-failu-patikra.png" data-i18n-alt="docsAlt" alt="Checking links inside files, bookmarks and a pasted list"></div>
+  </div>
+</div></section>
+
+<section class="block dark" id="colours"><div class="wrap">
+  <p class="kicker" data-i18n="kickerColours">Results you can read at a glance</p>
+  <h2><span data-i18n="colH2a">Not just “good” or “bad” — </span><span class="hl" data-i18n="colH2hl">five clear answers</span></h2>
+  <p class="sub" data-i18n="colSub">A working link to another site is not an error, and a site that refuses the check is not “broken”. 404 Scout never mixes them up.</p>
+  <div class="colours">
+    <div class="col green"><h3 data-i18n="col1h">Working</h3><p data-i18n="col1p">The link works and stays on the same site.</p></div>
+    <div class="col blue"><h3 data-i18n="col2h">Another site</h3><p data-i18n="col2p">A working link to a different website. Not an error.</p></div>
+    <div class="col amber"><h3 data-i18n="col3h">Redirects</h3><p data-i18n="col3p">The address changed. Final address and chain shown.</p></div>
+    <div class="col red"><h3 data-i18n="col4h">Broken</h3><p data-i18n="col4p">Really broken — with its HTTP code, e.g. 404.</p></div>
+    <div class="col grey"><h3 data-i18n="col5h">Could not check</h3><p data-i18n="col5p">The site refused or did not answer. Never shown as broken.</p></div>
+  </div>
+</div></section>
+
+<section class="block dark"><div class="wrap">
+  <p class="kicker" data-i18n="kickerReports">Reports &amp; privacy</p>
+  <div class="split rev">
+    <div class="txt">
+      <h2><span data-i18n="repH2a">Export it. Share it. </span><span class="hl" data-i18n="repH2hl">Keep it private.</span></h2>
+      <p class="sub" data-i18n="repSub">Copy the broken links, or export a full report for yourself, a client or a programmer. Everything runs in your browser — files and documents are never uploaded.</p>
+      <ul class="ticks">
+        <li data-i18n-html="repTick1"><b>CSV, HTML report or JSON</b> — one row per occurrence, with sources</li>
+        <li data-i18n-html="repTick2"><b>No account, no tracking, no advertising</b></li>
+        <li data-i18n-html="repTick3"><b>Interface in 55 languages</b> — follows your browser, changeable any time</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="images/5-ataskaita-eksportas.png" data-i18n-alt="repAlt" alt="Exporting a link report as CSV, HTML or JSON"></div>
+  </div>
+</div></section>
+
+<section class="block alt" id="pricing"><div class="wrap">
+  <p class="kicker" data-i18n="kickerPricing">Pricing</p>
+  <h2><span data-i18n="priceH2a">Free and PRO, </span><span class="hl" data-i18n="priceH2hl">said plainly</span></h2>
+  <p class="sub" data-i18n="priceSub">Page checking is always free. Every PRO feature — whole website, Google Docs/Sheets, files, bookmarks and pasted list, with export — can be tried once for free, and the results stay visible and exportable. After the trial, PRO unlocks everything:</p>
+  <div class="prices">
+    <div class="price"><div class="amount">$2.90</div><div class="per" data-i18n="perMonth">per month</div><p data-i18n="price1p">All PRO features, cancel any time.</p></div>
+    <div class="price featured"><span class="tag" data-i18n="bestValue">Best value</span><div class="amount">$19</div><div class="per" data-i18n="perYear">per year</div><p data-i18n="price2p">All PRO features for a full year.</p></div>
+    <div class="price"><div class="amount">$29</div><div class="per" data-i18n="lifetime">one time, lifetime</div><p data-i18n="price3p">Pay once, use PRO forever.</p></div>
+  </div>
+</div></section>
+
+<div class="cta"><div class="wrap">
+  <h2 data-i18n="ctaH2">Broken links cost you visitors</h2>
+  <p data-i18n="ctaP">404 Scout is being prepared for the Chrome Web Store. Questions in the meantime? Write to us — we answer.</p>
+  <a class="btn btn-primary" href="mailto:scout404.lt@gmail.com">scout404.lt@gmail.com</a>
+</div></div>
+
+<footer><div class="wrap"><div class="foot">
+  <a class="brand" href="index.html"><img src="images/icon.png" alt="">404 Scout</a>
+  <a href="support.html" data-i18n="footSupport">Support</a>
+  <a href="manage.html" data-i18n="footManage">Manage PRO</a>
+  <a href="privacy.html" data-i18n="footPrivacy">Privacy</a>
+  <a href="mailto:scout404.lt@gmail.com">scout404.lt@gmail.com</a>
+  <span class="copy">© 2026 404 Scout</span>
+</div></div></footer>
+
+<script src="i18n.js"></script>
 </body>
 </html>
