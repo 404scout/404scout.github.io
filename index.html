@@ -101,12 +101,13 @@ ul.ticks b{color:var(--ink)}
 
 /* Pricing */
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-.price{background:#fff;border:1px solid #7fc793;border-radius:24px;padding:34px 28px;text-align:center;box-shadow:0 10px 28px rgba(7,33,80,.07)}
+.price{background:#fff;border:1px solid #7fc793;border-radius:24px;padding:34px 28px;text-align:center;box-shadow:0 10px 28px rgba(7,33,80,.07);display:flex;flex-direction:column;align-items:center}
 .price.featured{border:2px solid var(--accent);position:relative;box-shadow:0 22px 48px rgba(21,128,61,.22)}
 .price .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 14px;white-space:nowrap}
 .price .amount{font-size:46px;font-weight:800;color:var(--navy2);line-height:1}
 .price .per{color:var(--muted);margin:6px 0 16px}
-.price p{color:var(--muted);margin:0}
+.price p{color:var(--muted);margin:0;flex:1}
+.price .btn{margin-top:24px}
 
 /* CTA + footer */
 .cta{background:linear-gradient(150deg,var(--navy2),var(--accent) 70%,var(--accent2) 140%);color:#fff;text-align:center;padding:84px 0}
@@ -250,9 +251,9 @@ footer{background:var(--navy);color:#8fc7a8;padding:46px 0;font-size:15px}
   <h2><span data-i18n="priceH2a">Free and PRO, </span><span class="hl" data-i18n="priceH2hl">said plainly</span></h2>
   <p class="sub" data-i18n="priceSub">Page checking is always free. Every PRO feature — whole website, Google Docs/Sheets, files, bookmarks and pasted list, with export — can be tried once for free, and the results stay visible and exportable. After the trial, PRO unlocks everything. One licence key works in Chrome, Edge and Firefox — buy once, use in every browser.</p>
   <div class="prices">
-    <div class="price"><div class="amount">$2.90</div><div class="per" data-i18n="perMonth">per month</div><p data-i18n="price1p">All PRO features, cancel any time.</p></div>
-    <div class="price featured"><span class="tag" data-i18n="bestValue">Best value</span><div class="amount">$19</div><div class="per" data-i18n="perYear">per year</div><p data-i18n="price2p">All PRO features for a full year.</p></div>
-    <div class="price"><div class="amount">$29</div><div class="per" data-i18n="lifetime">one time, lifetime</div><p data-i18n="price3p">Pay once, use PRO forever.</p></div>
+    <div class="price"><div class="amount">$2.90</div><div class="per" data-i18n="perMonth">per month</div><p data-i18n="price1p">All PRO features, cancel any time.</p><a class="btn btn-primary" href="https://checkout.freemius.com/app/51440/plan/91338/licenses/3/" target="_blank" rel="noopener" data-i18n="buyPro">Buy PRO</a></div>
+    <div class="price featured"><span class="tag" data-i18n="bestValue">Best value</span><div class="amount">$19</div><div class="per" data-i18n="perYear">per year</div><p data-i18n="price2p">All PRO features for a full year.</p><a class="btn btn-primary" href="https://checkout.freemius.com/app/51440/plan/91338/licenses/3/" target="_blank" rel="noopener" data-i18n="buyPro">Buy PRO</a></div>
+    <div class="price"><div class="amount">$29</div><div class="per" data-i18n="lifetime">one time, lifetime</div><p data-i18n="price3p">Pay once, use PRO forever.</p><a class="btn btn-primary" href="https://checkout.freemius.com/app/51440/plan/91338/licenses/3/" target="_blank" rel="noopener" data-i18n="buyPro">Buy PRO</a></div>
   </div>
 </div></section>
 
